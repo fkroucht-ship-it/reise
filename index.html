@@ -39,7 +39,7 @@ body.intro nav.prog{display:none}
 /* intro */
 #v-start{min-height:100svh;position:relative;overflow:hidden}
 .strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.strips img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.strips{overflow:hidden}.strips img{width:100%;height:100%;object-fit:cover;filter:blur(34px) saturate(1.25) brightness(.85);transform:scale(1.35)}
 .strips::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,9,15,.25) 0%,rgba(34,9,15,.55) 45%,rgba(34,9,15,.96) 100%)}
 .intro-txt{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(6vw,20px) calc(40px + env(safe-area-inset-bottom,0px));max-width:900px}
 .kicker{font-size:15px;color:var(--blush);margin-bottom:14px;font-weight:500}
@@ -230,9 +230,9 @@ footer.cred a{color:var(--soft)}
 <body class="intro">
 
 <nav class="prog" aria-label="Fortschritt">
-  <a href="#paris" data-s="paris">Paris</a>
-  <a href="#london" data-s="london">London</a>
-  <a href="#rom" data-s="rom">Rom</a>
+  <a href="#ziel-1" data-s="ziel-1">Ziel 1</a>
+  <a href="#ziel-2" data-s="ziel-2">Ziel 2</a>
+  <a href="#ziel-3" data-s="ziel-3">Ziel 3</a>
   <a href="#wahl" data-s="wahl">Deine Wahl</a>
 </nav>
 
@@ -246,8 +246,8 @@ footer.cred a{color:var(--soft)}
     <p class="kicker">Frohe Weihnachten, mein Herz</p>
     <h1>Im März fliegen wir weg. <i>Du entscheidest, wohin.</i></h1>
     <p class="lead">Ich habe drei Städte für uns geplant, mit allem Drum und Dran. Schau dir jede in Ruhe an, und am Ende wählst du unser Ziel.</p>
-    <div><a class="btn" href="#paris">Zeig mir die erste Stadt <span aria-hidden="true">→</span></a></div>
-    <div class="dates"><span>Paris</span><span>London</span><span>Rom</span><span>März 2027, nur wir zwei</span></div>
+    <div><a class="btn" href="#ziel-1">Zeig mir die erste Stadt <span aria-hidden="true">→</span></a></div>
+    <div class="dates"><span>Drei Städte</span><span>Ein Ziel</span><span>März 2027, nur wir zwei</span></div>
   </div>
 </section>
 
@@ -260,9 +260,9 @@ footer.cred a{color:var(--soft)}
     <p>Tipp auf die Stadt, die dein Herz schneller schlagen lässt.</p>
   </div>
   <div class="vote" id="vote" role="group" aria-label="Stadt auswählen">
-    <button class="vc" type="button" data-c="paris" aria-pressed="false"><img src="img/paris-eiffel.webp" alt="Eiffelturm im Abendlicht"><i class="tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0710" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Paris</b><small>Do 11. bis So 14. März</small></span></button>
     <button class="vc" type="button" data-c="london" aria-pressed="false"><img src="img/london-tower.webp" alt="Tower Bridge und Shard im Sonnenuntergang"><i class="tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0710" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>London</b><small>Do 11. bis So 14. März</small></span></button>
     <button class="vc" type="button" data-c="rom" aria-pressed="false"><img src="img/rom-castel.webp" alt="Engelsburg am Tiber in der Abenddämmerung"><i class="tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0710" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Rom</b><small>Mi 10. bis So 14. März</small></span></button>
+    <button class="vc" type="button" data-c="paris" aria-pressed="false"><img src="img/paris-eiffel.webp" alt="Eiffelturm im Abendlicht"><i class="tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0710" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Paris</b><small>Do 11. bis So 14. März</small></span></button>
   </div>
   <div class="vgo"><button class="btn" id="go" type="button" disabled>Wähl eine Stadt</button></div>
 </section>
@@ -302,7 +302,7 @@ footer.cred a{color:var(--soft)}
 <script>
 {
 const C={
-paris:{name:'Paris',n:1,tag:'Croissants am Morgen, Wein an der Seine und ein funkelnder Turm nur für uns.',
+paris:{name:'Paris',n:3,tag:'Croissants am Morgen, Wein an der Seine und ein funkelnder Turm nur für uns.',
  hero:'paris-hero',hp:'20% 50%',chips:['Do 11. bis So 14. März','3 Nächte','Mit dem TGV direkt'],
  legs:[{lab:'Hinfahrt',day:'Donnerstag, 11. März',a:'06:51',al:'München Hbf',b:'12:06',bl:'Paris Est',mid:'TGV, direkt · 5¼ Std.',how:'Frühstück im Zug, kein Flughafen, kein Gepäckband. Vom Gare de l’Est sind es nur ein paar Metrostationen ins Marais.'},
        {lab:'Rückfahrt',day:'Sonntag, 14. März',a:'17:52',al:'Paris Est',b:'23:06',bl:'München',mid:'1 Umstieg in Stuttgart',how:'Den ganzen Sonntag noch Paris genießen, abends im Zug zurück.'}],
@@ -316,14 +316,10 @@ paris:{name:'Paris',n:1,tag:'Croissants am Morgen, Wein an der Seine und ein fun
   {img:'paris-vivienne',t:'Galerie Vivienne',d:'Glasdach, Mosaikboden, kleine Läden: die schönste überdachte Passage der Stadt.'},
   {img:'paris-orsay',t:'Musée d’Orsay',d:'Monet, Van Gogh und das berühmte Uhrenfenster mit Blick über die Seine.'}],
  food:'<b>Was wir essen:</b> Falafel in der Rue des Rosiers, Croissants zum Frühstück, Crêpes am Abend und ein Glas Wein am Seineufer.',
- plan:[['Do','11. März',[['Mittags','Ankommen am Gare de l’Est, Koffer ins Marais und <b>Falafel in der Rue des Rosiers</b>.'],['Nachmittags','Über die Place des Vosges zur Île Saint-Louis, Eis bei <b>Berthillon</b>.'],['Abends','Zum Trocadéro: Um 20 Uhr <b>glitzert der Eiffelturm</b> nur für uns.']]],
-  ['Fr','12. März',[['Morgens','<b>Sainte-Chapelle</b>, wenn die Sonne durch die bunten Fenster fällt, danach Notre-Dame.'],['Nachmittags','Bouquinisten, Shakespeare and Company und die kleine <b>Place de Furstemberg</b> in Saint-Germain.'],['Abends','<b>Bootsfahrt auf der Seine</b> bei Nacht, unter allen beleuchteten Brücken hindurch.']]],
-  ['Sa','13. März',[['Morgens','<b>Musée d’Orsay</b>, Van Gogh und der Blick durch das große Uhrenfenster.'],['Nachmittags','<b>Montmartre</b>: die Mauer mit „Ich liebe dich“ in 250 Sprachen, die Maison Rose und, Sacré-Cœur zur goldenen Stunde.'],['Abends','Dinner an der <b>Place du Tertre</b> unter Lichterketten, Zwiebelsuppe und Rotwein.']]],
-  ['So','14. März',[['Morgens','Langes Frühstück im Marais, Croissants von der Bäckerei um die Ecke.'],['Mittags','<b>Galerie Vivienne</b> und die gestreiften Säulen im Garten des Palais-Royal.'],['Nachmittags','Ein letzter Café crème, um 17:52 fährt unser Zug am Gare de l’Est.']]]],
  tk:{code:'PAR',dest:'Paris',date:'Do 11. März',vial:'Zug',via:'TGV um 06:51',dep:'2027-03-11T06:51:00+01:00',verb:'fahren'},
  hours:77,days:[['Do',12.5,24,'ab 12:30'],['Fr',0,24,'ganzer Tag'],['Sa',0,24,'ganzer Tag'],['So',0,17.3,'bis 17:20']],
- next:'Paris ist die Stadt der Liebe. Aber warte, bis du London siehst.'},
-london:{name:'London',n:2,tag:'Rote Busse, Tee um vier und die Tower Bridge im Abendlicht.',
+ next:'Drei Städte, drei Geschichten. Jetzt fehlt nur noch deine Entscheidung.'},
+london:{name:'London',n:1,tag:'Rote Busse, Tee um vier und die Tower Bridge im Abendlicht.',
  hero:'london-hero',hp:'60% 40%',chips:['Do 11. bis So 14. März','3 Nächte','Frühflug ab München'],
  legs:[{lab:'Hinflug',day:'Donnerstag, 11. März',a:'07:00',al:'München',b:'08:05',bl:'London Heathrow',mid:'Lufthansa · 2 Std.',how:'Frühflug, dann mit der Elizabeth Line oder Piccadilly Line direkt nach Covent Garden. Um zehn sitzen wir beim Frühstück.'},
        {lab:'Rückflug',day:'Sonntag, 14. März',a:'20:15',al:'London Heathrow',b:'23:05',bl:'München',mid:'Lufthansa · 1 Std. 50',how:'Der letzte Flieger des Tages, so bleibt der ganze Sonntag für uns.'}],
@@ -343,8 +339,8 @@ london:{name:'London',n:2,tag:'Rote Busse, Tee um vier und die Tower Bridge im A
   ['So','14. März',[['Morgens','<b>Columbia Road Flower Market</b>, nur sonntags: Blumen, Straßenmusik, Kaffee.'],['Mittags','Ein Bagel in der Brick Lane, danach ein echter <b>Sunday Roast</b> im Pub.'],['Nachmittags','Gemütlich zurück nach Heathrow, um 20:15 heben wir ab.']]]],
  tk:{code:'LON',dest:'London',date:'Do 11. März',vial:'Flug',via:'Lufthansa 07:00',dep:'2027-03-11T07:00:00+01:00',verb:'fliegen'},
  hours:80,days:[['Do',9.75,24,'ab 09:45'],['Fr',0,24,'ganzer Tag'],['Sa',0,24,'ganzer Tag'],['So',0,18,'bis 18:00']],
- next:'London hat dich verzaubert? Eine Stadt fehlt noch, und sie ist ewig.'},
-rom:{name:'Rom',n:3,tag:'Gelato in der Abendsonne, eine Münze im Trevi und Pasta bis Mitternacht.',
+ next:'Das war die erste Stadt. Warte ab, was als Nächstes kommt.'},
+rom:{name:'Rom',n:2,tag:'Gelato in der Abendsonne, eine Münze im Trevi und Pasta bis Mitternacht.',
  hero:'rom-hero',hp:'58% 50%',chips:['Mi 10. bis So 14. März','4 Nächte','Abendflug, ein Tag mehr'],
  legs:[{lab:'Hinflug',day:'Mittwoch, 10. März',a:'17:25',al:'München',b:'19:05',bl:'Rom Fiumicino',mid:'easyJet · 1 Std. 40',how:'Nach der Arbeit los, mit dem Leonardo Express in die Stadt, und um neun sitzen wir schon beim ersten Teller Pasta.'},
        {lab:'Rückflug',day:'Sonntag, 14. März',a:'15:05',al:'Rom Fiumicino',b:'16:50',bl:'München',mid:'easyJet · 1 Std. 45',how:'Sonntagvormittag noch ein Cappuccino an der Piazza, dann gemütlich zum Flughafen.'}],
@@ -365,9 +361,9 @@ rom:{name:'Rom',n:3,tag:'Gelato in der Abendsonne, eine Münze im Trevi und Past
   ['So','14. März',[['Morgens','<b>Maritozzo</b> und Cappuccino an der Piazza, ein letzter Blick aufs Pantheon.'],['Mittags','Um 12:45 mit dem Zug zum Flughafen, um 15:05 heben wir ab.']]]],
  tk:{code:'ROM',dest:'Rom',date:'Mi 10. März',vial:'Flug',via:'easyJet 17:25',dep:'2027-03-10T17:25:00+01:00',verb:'fliegen'},
  hours:88,days:[['Mi',20.25,24,'ab 20:15'],['Do',0,24,'ganzer Tag'],['Fr',0,24,'ganzer Tag'],['Sa',0,24,'ganzer Tag'],['So',0,12.75,'bis 12:45']],
- next:'Drei Städte, drei Geschichten. Jetzt fehlt nur noch deine Entscheidung.'}
+ next:'Zwei Städte hast du gesehen. Bereit für die letzte?'}
 };
-const order=['paris','london','rom'];
+const order=['london','rom','paris'];
 const P={
 paris:{title:'Für unser Paris',lines:['Paris hat tausend Lichter,','doch keines strahlt wie du.','Am Ufer der Seine, Hand in Hand,','hört uns die ganze Stadt still zu.','Ein Croissant am Morgen, Wein bei Nacht,','dein Lachen hoch auf Montmartre,','und wenn der Eiffelturm dann funkelt,','funkelt er neben dir nur halb so zart.'],ps:'Pack deine Koffer: <b>Am 11. März fahren wir nach Paris.</b>'},
 london:{title:'Für unser London',lines:['In London darf es ruhig regnen,','mit dir wird jeder Tag zu Licht.','Ein roter Bus, ein Tee um vier,','Big Ben schlägt laut, ich hör ihn nicht.','Ich hör nur dich und wie du lachst,','wenn über der Themse die Nacht erwacht.','Die Stadt ist groß, der Fluss ist weit,','doch mein Zuhause bist du. Für alle Zeit.'],ps:'Pack deine Koffer: <b>Am 11. März fliegen wir nach London.</b>'},
@@ -375,8 +371,8 @@ rom:{title:'Für unser Rom',lines:['Man sagt, alle Wege führen nach Rom,','doch
 };
 const ico=s=>{const m={Morgens:'<path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 5v3M4.9 9.9l2.1 2.1M19.1 9.9 17 12" />',Mittags:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',Abends:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};m.Nachmittags=m.Mittags;m.Nachts=m.Abends;return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff7a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m[s]||m.Mittags}</svg>`};
 const pic=n=>'img/'+n+'.webp';
-const city=k=>{const c=C[k];const nx=order[c.n]||'wahl';const nxName=nx==='wahl'?'Zur Abstimmung':'Weiter nach '+C[nx].name;
-return `<section class="view" id="v-${k}" data-v="${k}">
+const city=k=>{const c=C[k];const nx=order[c.n]?'ziel-'+(c.n+1):'wahl';const nxName=nx==='wahl'?'Zur Abstimmung':(c.n===2?'Zur letzten Stadt':'Zur nächsten Stadt');
+return `<section class="view" id="v-${k}" data-v="ziel-${c.n}">
 <header class="hero"><img src="${pic(c.hero+'-m')}" srcset="${pic(c.hero+'-m')} 1600w, ${pic(c.hero)} 3840w" sizes="100vw" alt="${c.name}" style="object-position:${c.hp}">
 <div class="ht"><p class="opt">Ziel ${c.n} von 3</p><h2>${c.name}</h2><p class="tag">${c.tag}</p>
 <div class="chips">${c.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div><p class="scrollhint">Nach unten scrollen</p></div></header>
@@ -393,10 +389,10 @@ return `<section class="view" id="v-${k}" data-v="${k}">
 <div class="sec-h"><h3>Was wir erleben</h3><div class="reelnav"><button type="button" data-r="-1" aria-label="Zurück">←</button><button type="button" data-r="1" aria-label="Weiter">→</button></div></div>
 <div class="reel" tabindex="0" aria-label="Highlights in ${c.name}">${c.hl.map((h,i)=>`<article class="card"><img src="${pic(h.img)}" alt="" loading="lazy"><div class="ct"><span class="n">${i+1}</span><h5>${h.t}</h5><p>${h.d}</p></div></article>`).join('')}</div>
 <p class="food">${c.food}</p></div></div>
-<div class="band" style="padding-top:0"><div class="wrap">
+${c.plan?`<div class="band" style="padding-top:0"><div class="wrap">
 <div class="sec-h"><h3>Unsere Tage</h3><div class="reelnav"><button type="button" data-r="-1" aria-label="Zurück">←</button><button type="button" data-r="1" aria-label="Weiter">→</button></div></div>
 <div class="reel plan" tabindex="0" aria-label="Tagesplan für ${c.name}">${c.plan.map((d,i)=>`<article class="pday"><header><b>${d[0]}</b><span><strong>Tag ${i+1}</strong>${d[1]}</span></header>${d[2].map(x=>`<div class="slot">${ico(x[0])}<div><em>${x[0]}</em><p>${x[1]}</p></div></div>`).join('')}</article>`).join('')}</div>
-<p class="note" style="margin-top:6px">Ein Vorschlag, kein Muss. Was dir nicht gefällt, tauschen wir einfach.</p></div></div>
+<p class="note" style="margin-top:6px">Ein Vorschlag, kein Muss. Was dir nicht gefällt, tauschen wir einfach.</p></div></div>`:''}
 <div class="band" style="padding-top:0"><div class="wrap">
 <div class="time"><div class="big">${c.hours}<small>Stunden nur wir zwei in ${c.name}, vom Ankommen bis zum Abschied.</small></div>
 <div><div class="days">${c.days.map(d=>{const w=(d[2]-d[1])/24*100;return `<div class="dayrow"><span class="d">${d[0]}</span><div class="bar"><i style="left:${d[1]/24*100}%;width:${w}%"></i>${(()=>{const st=d[1]/24*100;let cs='',sty='';if(w>=30){sty=`left:${st}%`}else if(st>0){cs='out';sty=`right:${100-st}%;justify-content:flex-end`}else{cs='out';sty=`left:${w}%`}return `<em class="${cs}" style="${sty}">${d[3]}</em>`})()}</div></div>`}).join('')}</div>
@@ -408,7 +404,7 @@ document.getElementById('cities').innerHTML=order.map(city).join('');
 
 const views=[...document.querySelectorAll('.view')];
 const navs=[...document.querySelectorAll('nav.prog a')];
-const steps=['paris','london','rom','wahl'];
+const steps=['ziel-1','ziel-2','ziel-3','wahl'];
 let choice=null;
 try{choice=localStorage.getItem('reise-wahl')}catch(e){}
 function show(v){
@@ -479,7 +475,7 @@ function pick(k){
 }
 vote.addEventListener('click',e=>{const b=e.target.closest('.vc');if(b)pick(b.dataset.c)});
 go.addEventListener('click',()=>{if(!choice)return;try{localStorage.setItem('reise-wahl',choice)}catch(e){}hearts();location.hash='brief-'+choice});
-document.getElementById('again').addEventListener('click',()=>{location.hash='paris'});
+document.getElementById('again').addEventListener('click',()=>{location.hash='ziel-1'});
 document.addEventListener('keydown',e=>{
   const reel=document.activeElement&&document.activeElement.classList.contains('reel')?document.activeElement:null;
   if(reel&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();reel.scrollBy({left:(e.key==='ArrowRight'?1:-1)*reel.clientWidth*.8,behavior:'smooth'})}
