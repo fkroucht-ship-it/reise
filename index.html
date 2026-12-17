@@ -365,9 +365,9 @@ rom:{name:'Rom',n:2,tag:'Gelato in der Abendsonne, eine Münze im Trevi und Past
 };
 const order=['london','rom','paris'];
 const P={
-paris:{title:'Für unser Paris',lines:['Paris kennt uns schon, wir zwei,','und das Steak-Sandwich ist wieder dabei.','Diesmal wohnen wir direkt darüber.','Lust auf eine zweite Runde?'],ps:'Pack deine Koffer: <b>Am 11. März fahren wir nach Paris.</b>'},
+paris:{title:'Für unser Paris',lines:['Paris und wir, wir kennen uns schon.','Weißt du noch, das Steak-Sandwich?','Diesmal schlafen wir direkt darüber.','On y retourne?'],ps:'Pack deine Koffer: <b>Am 11. März fahren wir nach Paris.</b>'},
 london:{title:'Für unser London',lines:['Ein roter Bus, ein Tee um vier,','und Regen stört mich nicht mit dir.','Drei Tage London, du und ich,','mehr Plan als das brauch ich nicht.'],ps:'Pack deine Koffer: <b>Am 11. März fliegen wir nach London.</b>'},
-rom:{title:'Für unser Rom',lines:['Man sagt, alle Wege führen nach Rom.','Meiner führt sowieso zu dir.','Ein Gelato, eine Münze im Trevi.'],ps:'Pack deine Koffer: <b>Am 10. März fliegen wir nach Rom.</b>'}
+rom:{title:'Für unser Rom',lines:['Man sagt, alle Wege führen nach Rom.','Meiner führt sowieso zu dir.'],ps:'Pack deine Koffer: <b>Am 10. März fliegen wir nach Rom.</b>'}
 };
 const ico=s=>{const m={Morgens:'<path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 5v3M4.9 9.9l2.1 2.1M19.1 9.9 17 12" />',Mittags:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',Abends:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};m.Nachmittags=m.Mittags;m.Nachts=m.Abends;return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff7a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m[s]||m.Mittags}</svg>`};
 const pic=n=>'img/'+n+'.webp';
