@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unsere Reise im März</title>
+<link rel="preload" href="fonts/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni.woff2) format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-it.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-it.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--bg:#22090f;--bg2:#2e0f17;--ink:#fbefe9;--soft:#e9cfc8;--mute:#c9a9a2;--blush:#f3c9c4;--acc:#ff7a6b;--line:rgba(251,239,233,.16);--card:rgba(255,255,255,.06)}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,"Times New Roman",serif;font-weight:500;line-height:1.05;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.view{display:none}
+.view.on{display:block;animation:fade .7s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.band{padding-block:clamp(40px,7vw,96px);padding-left:max(6vw,18px,env(safe-area-inset-left,0px));padding-right:max(6vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+
+/* top progress */
+nav.prog{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;gap:6px;padding:calc(10px + env(safe-area-inset-top,0px)) max(4vw,14px) 4px;background:linear-gradient(rgba(20,5,9,.72),rgba(20,5,9,0));pointer-events:none;transition:background .3s}
+nav.prog.solid{background:rgba(34,9,15,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav.prog a{pointer-events:auto;flex:1;text-decoration:none;font-size:13px;color:var(--soft);padding-top:9px;border-top:3px solid rgba(255,255,255,.25);transition:border-color .3s,color .3s;min-height:44px}
+nav.prog a.done{border-color:rgba(255,255,255,.7)}
+nav.prog a.cur{border-color:var(--acc);color:#fff;font-weight:700}
+body.intro nav.prog{display:none}
+
+/* intro */
+#v-start{min-height:100svh;position:relative;overflow:hidden}
+.strips{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.strips img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05)}
+.strips::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,9,15,.25) 0%,rgba(34,9,15,.55) 45%,rgba(34,9,15,.96) 100%)}
+.intro-txt{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(6vw,20px) calc(40px + env(safe-area-inset-bottom,0px));max-width:900px}
+.kicker{font-size:15px;color:var(--blush);margin-bottom:14px;font-weight:500}
+.intro-txt h1{font-size:clamp(42px,6.4vw,84px);letter-spacing:-.01em}
+.intro-txt h1 i{font-style:italic;color:var(--blush)}
+.intro-txt p.lead{font-size:clamp(17px,2vw,20px);color:var(--soft);margin:22px 0 30px;max-width:560px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 28px;border-radius:999px;border:0;background:var(--acc);color:#2a0710;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 10px 30px rgba(255,122,107,.3);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.dates{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:14px;color:var(--mute)}
+
+/* city hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(34,9,15,0) 35%,rgba(34,9,15,.55) 65%,var(--bg) 100%)}
+.hero .ht{position:relative;z-index:2;width:100%;padding:0 max(6vw,20px) 48px;max-width:1240px;margin:0 auto}
+.hero .opt{font-size:15px;color:var(--blush);font-weight:500}
+.hero h2{font-size:clamp(76px,16vw,190px);letter-spacing:-.02em;margin:6px 0 10px}
+.hero .tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,3vw,32px);color:var(--soft);max-width:680px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:14px;font-weight:500;border:1px solid rgba(255,255,255,.18)}
+.scrollhint{margin-top:26px;font-size:13px;color:var(--mute)}
+
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-h h3{font-size:clamp(32px,4.6vw,50px)}
+.sec-h p{color:var(--mute);max-width:420px}
+
+/* travel */
+.legs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.leg{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px}
+.leg .lab{font-size:14px;color:var(--blush);font-weight:700}
+.leg .day{font-size:14px;color:var(--mute);margin-top:2px}
+.route{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;margin:18px 0 14px}
+.route b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(30px,4vw,42px);line-height:1}
+.route small{display:block;font-size:13px;color:var(--mute);font-family:Manrope,sans-serif;margin-top:6px}
+.route .r{text-align:right}
+.path{height:2px;background:repeating-linear-gradient(90deg,var(--acc) 0 8px,transparent 8px 14px);position:relative}
+.path span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--bg2);padding:2px 10px;border-radius:99px;font-size:12px;color:var(--soft);white-space:nowrap;border:1px solid var(--line)}
+.leg .how{font-size:15px;color:var(--soft)}
+.note{margin-top:16px;font-size:15px;color:var(--soft)}
+
+/* home */
+.home{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0;border-radius:26px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.home img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.home .hb{padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:14px;justify-content:center}
+.home h4{font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(26px,3vw,36px);margin:0;line-height:1.1}
+.home .where{color:var(--blush);font-weight:700;font-size:15px}
+.home ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.home li{padding-left:22px;position:relative;color:var(--soft)}
+.home li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+
+/* highlights reel */
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+.card{flex:0 0 clamp(250px,30vw,340px);scroll-snap-align:start;position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5.2;background:#000}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.card:hover img{transform:scale(1.04)}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 38%,rgba(20,4,8,.92) 100%)}
+.card .ct{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:20px}
+.card .n{display:inline-block;font-size:12px;font-weight:700;background:var(--acc);color:#2a0710;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.card h5{font-family:"Bodoni Moda",serif;font-weight:500;font-size:25px;line-height:1.1;margin:0 0 8px}
+.card p{font-size:14.5px;line-height:1.45;color:#f6e2dc}
+.reelnav{display:flex;gap:10px}
+.reelnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:20px}
+.food{margin-top:18px;padding:18px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--soft)}
+.food b{color:var(--ink)}
+
+/* time */
+.time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,60px);align-items:center}
+.big{font-family:"Bodoni Moda",serif;font-size:clamp(80px,13vw,150px);line-height:.9;color:var(--blush)}
+.big small{display:block;font-family:Manrope,sans-serif;font-size:16px;color:var(--soft);margin-top:12px;line-height:1.4}
+.days{display:grid;gap:10px}
+.dayrow{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.dayrow .d{color:var(--soft);font-weight:700}
+.bar{height:34px;border-radius:10px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:10px;background:linear-gradient(90deg,var(--acc),#ffb199)}
+.bar em{position:absolute;inset:0;display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:13px;color:#2a0710;font-weight:700;white-space:nowrap}
+.bar em.out{color:var(--soft)}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-left:calc(5.2em + 12px)}
+
+.next{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:36px}
+.next p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(22px,2.6vw,30px);color:var(--soft);max-width:620px}
+
+/* vote */
+#v-wahl{min-height:100svh;padding-top:84px}
+.vh{text-align:center;max-width:720px;margin:0 auto 34px}
+.vh h2{font-size:clamp(42px,7vw,80px)}
+.vh p{color:var(--soft);margin-top:14px;font-size:18px}
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1180px;margin:0 auto}
+.vc{position:relative;border:0;padding:0;border-radius:26px;overflow:hidden;aspect-ratio:3/4.3;background:#000;text-align:left;outline-offset:4px;transition:transform .35s ease,box-shadow .35s}
+.vc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s ease,filter .4s}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(20,4,8,.9))}
+.vc span{position:absolute;z-index:2;left:22px;right:22px;bottom:22px}
+.vc b{display:block;font-family:"Bodoni Moda",serif;font-weight:500;font-size:clamp(34px,4.4vw,54px);line-height:1}
+.vc small{font-size:14px;color:var(--soft)}
+.vc .tick{position:absolute;z-index:3;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.35);border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;transition:.3s}
+.vc .tick svg{opacity:0;transition:.3s}
+.vc:hover img{transform:scale(1.05)}
+.vc[aria-pressed=true]{box-shadow:0 0 0 3px var(--acc),0 20px 50px rgba(255,122,107,.3);transform:translateY(-4px)}
+.vc[aria-pressed=true] .tick{background:var(--acc);border-color:var(--acc)}
+.vc[aria-pressed=true] .tick svg{opacity:1}
+.vote.picked .vc[aria-pressed=false] img{filter:grayscale(.7) brightness(.55)}
+.vgo{text-align:center;margin-top:32px;min-height:60px}
+.vgo .btn[disabled]{opacity:.35;box-shadow:none;cursor:default}
+
+/* letter */
+#v-brief{min-height:100svh;position:relative;display:grid;place-items:center;padding:130px max(5vw,16px) 60px;overflow:hidden}
+#v-brief .bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(16px) brightness(.45) saturate(1.1);transform:scale(1.05)}
+.env{position:relative;z-index:2;width:min(620px,100%)}
+.paper{background:#fbf3ec;color:#2a1015;border-radius:6px;padding:clamp(28px,6vw,60px) clamp(24px,6vw,64px);box-shadow:0 30px 80px rgba(0,0,0,.55);position:relative;transform-origin:50% 100%}
+.paper::before{content:"";position:absolute;inset:10px;border:1px solid rgba(120,40,50,.18);border-radius:3px;pointer-events:none}
+.paper .to{font-size:14px;color:#9a4a55;font-weight:700}
+.paper h3{font-size:clamp(30px,5vw,44px);margin:8px 0 22px;color:#3a0d18}
+.poem{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:clamp(21px,2.9vw,26px);line-height:1.45;color:#3a1a20}
+.poem span{display:block}
+.poem span,.sig,.ps{opacity:0;transform:translateY(8px);transition:opacity 1s ease,transform 1s ease}
+.paper.go .poem span,.paper.go .sig,.paper.go .ps{opacity:1;transform:none}
+.sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:26px;margin-top:26px;color:#9a2a3a}
+.ps{margin-top:28px;padding-top:20px;border-top:1px solid rgba(120,40,50,.18);font-size:15px;color:#5a2a32}
+.ps b{color:#3a0d18}
+.again{position:relative;z-index:2;margin-top:22px;text-align:center}
+.again button{background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;font-size:15px}
+.seal{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8f80,#c2263a 60%,#8e1427);position:absolute;top:-30px;left:50%;transform:translateX(-50%);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35);z-index:3}
+
+footer.cred{font-size:13px;color:var(--mute);padding:28px max(6vw,18px) 40px;border-top:1px solid var(--line)}
+footer.cred a{color:var(--soft)}
+
+/* itinerary */
+.plan{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 18px;scrollbar-width:thin;scrollbar-color:var(--acc) transparent}
+.pday{flex:0 0 clamp(270px,31vw,360px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 22px 8px;display:flex;flex-direction:column}
+.pday header{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.pday header b{font-family:"Bodoni Moda",serif;font-weight:500;font-size:40px;line-height:1;color:var(--blush)}
+.pday header span{font-size:14px;color:var(--mute);line-height:1.3}
+.pday header span strong{display:block;color:var(--ink);font-size:16px}
+.slot{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot svg{margin-top:2px}
+.slot em{display:block;font-style:normal;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc);font-weight:700;margin-bottom:2px}
+.slot p{font-size:15px;line-height:1.5;color:var(--soft)}
+.slot p b{color:var(--ink);font-weight:700}
+
+/* hearts */
+.hearts{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.hearts i{position:absolute;bottom:-40px;font-style:normal;animation:rise var(--d,3s) cubic-bezier(.2,.6,.3,1) forwards;opacity:0}
+@keyframes rise{0%{transform:translate(0,0) scale(.6) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x,0),-110vh) scale(1.15) rotate(var(--r,0deg));opacity:0}}
+
+/* ticket */
+.ticket{position:relative;z-index:2;margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) 112px;background:linear-gradient(135deg,#ff8a7a,#ffb199);color:#2a0710;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);opacity:0;transform:translateY(20px);transition:opacity 1s ease,transform 1s ease}
+.ticket.go{opacity:1;transform:none}
+.ticket .tm{padding:22px 24px}
+.ticket .tk{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.ticket .rt{display:flex;align-items:center;gap:12px;margin:10px 0 14px}
+.ticket .rt b{font-family:"Bodoni Moda",serif;font-weight:700;font-size:clamp(34px,8vw,46px);line-height:1;letter-spacing:.02em}
+.ticket .rt small{display:block;font-size:12px;font-weight:600;opacity:.8;font-family:Manrope,sans-serif;letter-spacing:0;margin-top:3px}
+.ticket .rt .pl{flex:1;height:2px;background:repeating-linear-gradient(90deg,#2a0710 0 6px,transparent 6px 11px);position:relative;opacity:.6}
+.ticket dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;margin:0}
+.ticket dt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.65}
+.ticket dd{margin:0;font-weight:700;font-size:15px;line-height:1.3}
+.ticket .stub{border-left:2px dashed rgba(42,7,16,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px 8px;text-align:center;position:relative}
+.ticket .stub::before,.ticket .stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#1d0a0e}
+.ticket .stub::before{top:-12px}.ticket .stub::after{bottom:-12px}
+.ticket .cd{font-family:"Bodoni Moda",serif;font-size:46px;line-height:1;font-weight:700}
+.ticket .stub span{font-size:12px;font-weight:700;line-height:1.25}
+.tell{position:relative;z-index:2;text-align:center;margin-top:22px;opacity:0;transition:opacity 1s ease}
+.tell.go{opacity:1}
+
+.midm{display:none}
+@media(max-width:520px){
+ .path span{display:none}
+ .midm{display:inline-block;margin:-4px 0 12px;padding:3px 11px;border-radius:99px;border:1px solid var(--line);font-size:12.5px;color:var(--soft)}
+ .route b{font-size:34px}
+ .paper{padding:34px 20px 28px}
+ .poem{font-size:19px;line-height:1.5}
+ .ticket .rt b{font-size:32px}
+ .ticket .tm{padding:20px 18px}
+ .ticket{grid-template-columns:minmax(0,1fr) 92px}
+ .ticket .cd{font-size:38px}
+}
+@media(max-width:820px){
+ .legs,.home,.time{grid-template-columns:minmax(0,1fr)}
+ .home img{min-height:240px;max-height:340px}
+ .vote{grid-template-columns:minmax(0,1fr);gap:12px}
+ .vc{aspect-ratio:16/10}
+ .strips{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="intro">
+
+<nav class="prog" aria-label="Fortschritt">
+  <a href="#paris" data-s="paris">Paris</a>
+  <a href="#london" data-s="london">London</a>
+  <a href="#rom" data-s="rom">Rom</a>
+  <a href="#wahl" data-s="wahl">Deine Wahl</a>
+</nav>
+
+<section class="view on" id="v-start" data-v="start">
+  <div class="strips" aria-hidden="true">
+    <img src="img/paris-hero-m.webp" alt="" style="object-position:20% 50%">
+    <img src="img/london-hero-m.webp" alt="" style="object-position:60% 40%">
+    <img src="img/rom-hero-m.webp" alt="" style="object-position:58% 50%">
+  </div>
+  <div class="intro-txt">
+    <p class="kicker">Frohe Weihnachten, mein Herz</p>
+    <h1>Im März fliegen wir weg. <i>Du entscheidest, wohin.</i></h1>
+    <p class="lead">Ich habe drei Städte für uns geplant, mit allem Drum und Dran. Schau dir jede in Ruhe an, und am Ende wählst du unser Ziel.</p>
+    <div><a class="btn" href="#paris">Zeig mir die erste Stadt <span aria-hidden="true">→</span></a></div>
+    <div class="dates"><span>Paris</span><span>London</span><span>Rom</span><span>März 2027, nur wir zwei</span></div>
+  </div>
+</section>
+
+<div id="cities"></div>
+
+<section class="view band" id="v-wahl" data-v="wahl">
+  <div class="vh">
+    <p class="kicker">Jetzt bist du dran</p>
+    <h2>Wohin geht unsere Reise?</h2>
+    <p>Tipp auf die Stadt, die dein Herz schneller schlagen lässt.</p>
+  </div>
+  <div class="vote" id="vote" role="group" aria-label="Stadt auswählen">
+    <button class="vc" type="button" data-c="paris" aria-pressed="false"><img src="img/paris-eiffel.webp" alt="Eiffelturm im Abendlicht"><i class="tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0710" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Paris</b><small>Do 11. bis So 14. März</small></span></button>
+    <button class="vc" type="button" data-c="london" aria-pressed="false"><img src="img/london-tower.webp" alt="Tower Bridge und Shard im Sonnenuntergang"><i class="tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0710" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>London</b><small>Do 11. bis So 14. März</small></span></button>
+    <button class="vc" type="button" data-c="rom" aria-pressed="false"><img src="img/rom-castel.webp" alt="Engelsburg am Tiber in der Abenddämmerung"><i class="tick" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a0710" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span><b>Rom</b><small>Mi 10. bis So 14. März</small></span></button>
+  </div>
+  <div class="vgo"><button class="btn" id="go" type="button" disabled>Wähl eine Stadt</button></div>
+</section>
+
+<section class="view" id="v-brief" data-v="brief">
+  <div class="bg" id="briefbg"></div>
+  <div class="env">
+    <div class="seal" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.3C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 5.4 3.1C14 6.1 15.4 5 17.4 5c3.4 0 5.6 3.4 4.2 6.7C19.5 16.4 12 21 12 21z" fill="#fbe3dc"/></svg></div>
+    <article class="paper" id="paper">
+      <p class="to">Für dich</p>
+      <h3 id="ptitle">Paris</h3>
+      <div class="poem" id="poem"></div>
+      <p class="sig" id="sig">In Liebe, dein Farhan</p>
+      <p class="ps" id="ps"></p>
+    </article>
+    <div class="ticket" id="ticket" aria-label="Unser Reiseticket">
+      <div class="tm">
+        <p class="tk" id="tk">Bordkarte · Nur für zwei</p>
+        <div class="rt"><b>MUC<small>München</small></b><span class="pl" aria-hidden="true"></span><b id="tto">PAR<small>Paris</small></b></div>
+        <dl>
+          <div><dt>Reisende</dt><dd>Du &amp; ich</dd></div>
+          <div><dt>Abreise</dt><dd id="tdate">Do 11. März</dd></div>
+          <div><dt id="tvial">Mit</dt><dd id="tvia">TGV 06:51</dd></div>
+          <div><dt>Sitzplatz</dt><dd>Neben mir</dd></div>
+        </dl>
+      </div>
+      <div class="stub"><b class="cd" id="tcd">0</b><span id="tcdl">Tage<br>noch</span></div>
+    </div>
+    <div class="tell" id="tell"><a class="btn" id="share" href="#" target="_blank" rel="noopener">Farhan Bescheid sagen <span aria-hidden="true">♥</span></a></div>
+    <div class="again"><button type="button" id="again">Nochmal alle Städte ansehen</button></div>
+  </div>
+</section>
+
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<footer class="cred" id="cred">Fotos: Wikimedia Commons (u. a. Featured Pictures, CC BY-SA) und Unsplash. Preise und Zeiten Stand Dezember 2026.</footer>
+
+<script>
+{
+const C={
+paris:{name:'Paris',n:1,tag:'Croissants am Morgen, Wein an der Seine und ein funkelnder Turm nur für uns.',
+ hero:'paris-hero',hp:'20% 50%',chips:['Do 11. bis So 14. März','3 Nächte','Mit dem TGV direkt'],
+ legs:[{lab:'Hinfahrt',day:'Donnerstag, 11. März',a:'06:51',al:'München Hbf',b:'12:06',bl:'Paris Est',mid:'TGV, direkt · 5¼ Std.',how:'Frühstück im Zug, kein Flughafen, kein Gepäckband. Vom Gare de l’Est sind es nur ein paar Metrostationen ins Marais.'},
+       {lab:'Rückfahrt',day:'Sonntag, 14. März',a:'17:52',al:'Paris Est',b:'23:06',bl:'München',mid:'1 Umstieg in Stuttgart',how:'Den ganzen Sonntag noch Paris genießen, abends im Zug zurück.'}],
+ note:'Warum Zug statt Flug: Wir kommen mitten in der Stadt an statt in Charles de Gaulle, und so passt auch die schöne Wohnung ins Budget.',
+ home:{img:'paris-home',name:'Altbau-Studio im Marais',where:'Le Marais, 4. Arrondissement',txt:'Weiße Wände, alte Holzbalken unter der Decke, und vor der Tür die schönsten Gassen von Paris.',pts:['Metro Hôtel de Ville um die Ecke','Zu Fuß zu Notre-Dame, zur Seine und zum Centre Pompidou','4,72 von 5 Sternen aus über 100 Bewertungen']},
+ hl:[
+  {img:'paris-eiffel',t:'Der Eiffelturm glitzert',d:'Nach Sonnenuntergang funkelt er zu jeder vollen Stunde fünf Minuten lang. Bester Platz: Trocadéro oder Pont de Bir-Hakeim.'},
+  {img:'paris-montmartre',t:'Montmartre zur goldenen Stunde',d:'Kopfsteinpflaster, die rosa Maison Rose und oben Sacré-Cœur mit Blick über ganz Paris.'},
+  {img:'paris-tertre',t:'Place du Tertre bei Nacht',d:'Maler, Lichterketten, Zwiebelsuppe. Der Abend, an dem wir uns gegenseitig porträtieren lassen.'},
+  {img:'paris-notre',t:'Notre-Dame und die Seine',d:'Seit Dezember 2024 wieder offen, Eintritt frei. Danach an den Bouquinisten entlang zu Shakespeare and Company.'},
+  {img:'paris-vivienne',t:'Galerie Vivienne',d:'Glasdach, Mosaikboden, kleine Läden: die schönste überdachte Passage der Stadt.'},
+  {img:'paris-orsay',t:'Musée d’Orsay',d:'Monet, Van Gogh und das berühmte Uhrenfenster mit Blick über die Seine.'}],
+ food:'<b>Was wir essen:</b> Falafel in der Rue des Rosiers, Croissants zum Frühstück, Crêpes am Abend und ein Glas Wein am Seineufer.',
+ plan:[['Do','11. März',[['Mittags','Ankommen am Gare de l’Est, Koffer ins Marais und <b>Falafel in der Rue des Rosiers</b>.'],['Nachmittags','Über die Place des Vosges zur Île Saint-Louis, Eis bei <b>Berthillon</b>.'],['Abends','Zum Trocadéro: Um 20 Uhr <b>glitzert der Eiffelturm</b> nur für uns.']]],
+  ['Fr','12. März',[['Morgens','<b>Sainte-Chapelle</b>, wenn die Sonne durch die bunten Fenster fällt, danach Notre-Dame.'],['Nachmittags','Bouquinisten, Shakespeare and Company und die kleine <b>Place de Furstemberg</b> in Saint-Germain.'],['Abends','<b>Bootsfahrt auf der Seine</b> bei Nacht, unter allen beleuchteten Brücken hindurch.']]],
+  ['Sa','13. März',[['Morgens','<b>Musée d’Orsay</b>, Van Gogh und der Blick durch das große Uhrenfenster.'],['Nachmittags','<b>Montmartre</b>: die Mauer mit „Ich liebe dich“ in 250 Sprachen, die Maison Rose und, Sacré-Cœur zur goldenen Stunde.'],['Abends','Dinner an der <b>Place du Tertre</b> unter Lichterketten, Zwiebelsuppe und Rotwein.']]],
+  ['So','14. März',[['Morgens','Langes Frühstück im Marais, Croissants von der Bäckerei um die Ecke.'],['Mittags','<b>Galerie Vivienne</b> und die gestreiften Säulen im Garten des Palais-Royal.'],['Nachmittags','Ein letzter Café crème, um 17:52 fährt unser Zug am Gare de l’Est.']]]],
+ tk:{code:'PAR',dest:'Paris',date:'Do 11. März',vial:'Zug',via:'TGV um 06:51',dep:'2027-03-11T06:51:00+01:00',verb:'fahren'},
+ hours:77,days:[['Do',12.5,24,'ab 12:30'],['Fr',0,24,'ganzer Tag'],['Sa',0,24,'ganzer Tag'],['So',0,17.3,'bis 17:20']],
+ next:'Paris ist die Stadt der Liebe. Aber warte, bis du London siehst.'},
+london:{name:'London',n:2,tag:'Rote Busse, Tee um vier und die Tower Bridge im Abendlicht.',
+ hero:'london-hero',hp:'60% 40%',chips:['Do 11. bis So 14. März','3 Nächte','Frühflug ab München'],
+ legs:[{lab:'Hinflug',day:'Donnerstag, 11. März',a:'07:00',al:'München',b:'08:05',bl:'London Heathrow',mid:'Lufthansa · 2 Std.',how:'Frühflug, dann mit der Elizabeth Line oder Piccadilly Line direkt nach Covent Garden. Um zehn sitzen wir beim Frühstück.'},
+       {lab:'Rückflug',day:'Sonntag, 14. März',a:'20:15',al:'London Heathrow',b:'23:05',bl:'München',mid:'Lufthansa · 1 Std. 50',how:'Der letzte Flieger des Tages, so bleibt der ganze Sonntag für uns.'}],
+ note:'Für Großbritannien brauchen wir vorher eine ETA, eine kurze Online-Einreisegenehmigung. Darum kümmere ich mich.',
+ home:{img:'london-home',name:'Studio in Covent Garden',where:'Covent Garden, mitten im West End',txt:'Wir wohnen dort, wo London am lebendigsten ist: Theater, kleine Höfe und Straßenmusik vor der Tür.',pts:['Zu Fuß zum Trafalgar Square, nach Soho und an die Themse','Neal’s Yard, der bunteste Hof Londons, ums Eck','4,74 von 5 Sternen aus über 130 Bewertungen']},
+ hl:[
+  {img:'london-westm',t:'Big Ben und Westminster',d:'Über die Westminster Bridge, dann an der Themse entlang bis zum London Eye.'},
+  {img:'london-tower',t:'Tower Bridge zur blauen Stunde',d:'Mit der Shard im Rücken: der Fotospot schlechthin, wenn die Lichter angehen.'},
+  {img:'london-night',t:'London von oben',d:'Sky Garden: ein kostenloser Dachgarten im 35. Stock. Tickets gibt es etwa drei Wochen vorher, ich buche sie rechtzeitig.'},
+  {img:'london-notting',t:'Notting Hill',d:'Pastellfarbene Häuser, Portobello Road Market (samstags am größten) und ein Kaffee zum Mitnehmen.'},
+  {img:'london-borough',t:'Borough Market',d:'Londons ältester Foodmarket: Raclette, Austern, Brownies. Am schönsten Freitag oder Samstag.'},
+  {img:'london-kew',t:'Kew Gardens',d:'Das gläserne Palmenhaus und die ersten Frühlingsblüten im März. Ein Nachmittag wie im Film.'}],
+ food:'<b>Was wir essen:</b> Frühstück bei Dishoom in Covent Garden, Fish and Chips, ein richtiger Afternoon Tea und Streetfood im Borough Market.',
+ plan:[['Do','11. März',[['Morgens','Landung um 08:05, dann <b>Frühstück bei Dishoom</b> in Covent Garden.'],['Nachmittags','Neal’s Yard und Seven Dials, dann zu <b>Big Ben</b> und an der Themse entlang zum London Eye.'],['Abends','Ein <b>Musical im West End</b>, Restkarten gibt es am TKTS-Schalter am Leicester Square.']]],
+  ['Fr','12. März',[['Morgens','Über die <b>Tower Bridge</b> und durch die Boote in St Katharine Docks.'],['Mittags','Auf der anderen Seite zum <b>Borough Market</b>: Raclette, Austern, Brownies.'],['Abends','Soho bei Nacht, Cocktails und kleine Restaurants.']]],
+  ['Sa','13. März',[['Morgens','<b>Notting Hill</b>: bunte Häuser und der große Samstagsmarkt in der Portobello Road.'],['Nachmittags','<b>Kew Gardens</b> und das Palmenhaus, oder bei Regen ein <b>Afternoon Tea</b>.'],['Abends','<b>Sky Garden</b> zum Sonnenuntergang über London, danach Dinner in der City.']]],
+  ['So','14. März',[['Morgens','<b>Columbia Road Flower Market</b>, nur sonntags: Blumen, Straßenmusik, Kaffee.'],['Mittags','Ein Bagel in der Brick Lane, danach ein echter <b>Sunday Roast</b> im Pub.'],['Nachmittags','Gemütlich zurück nach Heathrow, um 20:15 heben wir ab.']]]],
+ tk:{code:'LON',dest:'London',date:'Do 11. März',vial:'Flug',via:'Lufthansa 07:00',dep:'2027-03-11T07:00:00+01:00',verb:'fliegen'},
+ hours:80,days:[['Do',9.75,24,'ab 09:45'],['Fr',0,24,'ganzer Tag'],['Sa',0,24,'ganzer Tag'],['So',0,18,'bis 18:00']],
+ next:'London hat dich verzaubert? Eine Stadt fehlt noch, und sie ist ewig.'},
+rom:{name:'Rom',n:3,tag:'Gelato in der Abendsonne, eine Münze im Trevi und Pasta bis Mitternacht.',
+ hero:'rom-hero',hp:'58% 50%',chips:['Mi 10. bis So 14. März','4 Nächte','Abendflug, ein Tag mehr'],
+ legs:[{lab:'Hinflug',day:'Mittwoch, 10. März',a:'17:25',al:'München',b:'19:05',bl:'Rom Fiumicino',mid:'easyJet · 1 Std. 40',how:'Nach der Arbeit los, mit dem Leonardo Express in die Stadt, und um neun sitzen wir schon beim ersten Teller Pasta.'},
+       {lab:'Rückflug',day:'Sonntag, 14. März',a:'15:05',al:'Rom Fiumicino',b:'16:50',bl:'München',mid:'easyJet · 1 Std. 45',how:'Sonntagvormittag noch ein Cappuccino an der Piazza, dann gemütlich zum Flughafen.'}],
+ note:'Rom bekommt eine Nacht mehr: Der Abendflug am Mittwoch schenkt uns drei volle Tage plus den Sonntagmorgen.',
+ home:{img:'rom-home',name:'Loft unter den Dächern am Pantheon',where:'Centro Storico, direkt am Pantheon',txt:'Wir wohnen im Herzen der Altstadt. Morgens zum Pantheon sind es ein paar Schritte, abends zur Piazza Navona auch.',pts:['Zu Fuß zum Trevi-Brunnen, zur Piazza Navona und zum Campo de’ Fiori','Mitten in den schönsten Gassen der Altstadt','4,9 von 5 Sternen aus über 120 Bewertungen']},
+ hl:[
+  {img:'rom-trevi',t:'Trevi-Brunnen',d:'Eine Münze über die linke Schulter heißt: Wir kommen zurück. Früh morgens ist es am ruhigsten, der Zugang zum Becken kostet seit 2026 zwei Euro.'},
+  {img:'rom-colo',t:'Kolosseum und Forum',d:'Tickets vorher online buchen, am besten den ersten Einlass am Morgen. Danach durch das Forum Romanum.'},
+  {img:'rom-pantheon',t:'Das Pantheon',d:'Fast 2000 Jahre alt, mit dem offenen Loch in der Kuppel. Direkt vor unserer Haustür.'},
+  {img:'rom-trastevere',t:'Trastevere am Abend',d:'Efeu an den Wänden, Lichter über den Gassen, Cacio e Pepe und danach Gelato.'},
+  {img:'rom-castel',t:'Engelsburg und Petersdom',d:'Sonnenuntergang auf der Engelsbrücke, die Kuppel des Petersdoms leuchtet im Hintergrund.'},
+  {img:'rom-roofs',t:'Orangengarten und Schlüsselloch',d:'Auf dem Aventin: Sonnenuntergang über den Dächern und der berühmte Blick durchs Schlüsselloch auf die Peterskuppel.'}],
+ food:'<b>Was wir essen:</b> Supplì auf die Hand, Pizza al taglio, Maritozzo zum Frühstück und Carbonara in Trastevere.',
+ plan:[['Mi','10. März',[['Abends','Landung um 19:05, mit dem Leonardo Express in die Stadt und der <b>erste Teller Pasta</b>.'],['Nachts','Ein Spaziergang zum <b>Pantheon bei Nacht</b>, direkt vor unserer Tür.']]],
+  ['Do','11. März',[['Morgens','<b>Kolosseum</b> mit dem ersten Einlass, danach durch das Forum Romanum.'],['Mittags','Im Viertel <b>Monti</b>: Efeu an den Wänden, kleine Läden, Pizza al taglio.'],['Abends','Sonnenuntergang im <b>Orangengarten</b>, der Blick durchs Schlüsselloch, Dinner in Testaccio.']]],
+  ['Fr','12. März',[['Morgens','Um 7 Uhr zum <b>Trevi-Brunnen</b>, fast allein mit unserer Münze.'],['Mittags','Das Pantheon von innen, die gemalte Kuppel in <b>Sant’Ignazio</b>, Gelato bei Giolitti.'],['Abends','Die Spanische Treppe hinauf zur <b>Pincio-Terrasse</b>, danach <b>Trastevere</b> bei Nacht.']]],
+  ['Sa','13. März',[['Morgens','<b>Vatikanische Museen</b> und die Sixtinische Kapelle, die Tickets buche ich vorher.'],['Nachmittags','Petersplatz, dann am Tiber entlang zur <b>Engelsburg</b> zum Sonnenuntergang.'],['Abends','Aperitivo am <b>Campo de’ Fiori</b>, danach ein letzter Spaziergang über die Piazza Navona.']]],
+  ['So','14. März',[['Morgens','<b>Maritozzo</b> und Cappuccino an der Piazza, ein letzter Blick aufs Pantheon.'],['Mittags','Um 12:45 mit dem Zug zum Flughafen, um 15:05 heben wir ab.']]]],
+ tk:{code:'ROM',dest:'Rom',date:'Mi 10. März',vial:'Flug',via:'easyJet 17:25',dep:'2027-03-10T17:25:00+01:00',verb:'fliegen'},
+ hours:88,days:[['Mi',20.25,24,'ab 20:15'],['Do',0,24,'ganzer Tag'],['Fr',0,24,'ganzer Tag'],['Sa',0,24,'ganzer Tag'],['So',0,12.75,'bis 12:45']],
+ next:'Drei Städte, drei Geschichten. Jetzt fehlt nur noch deine Entscheidung.'}
+};
+const order=['paris','london','rom'];
+const P={
+paris:{title:'Für unser Paris',lines:['Paris hat tausend Lichter,','doch keines strahlt wie du.','Am Ufer der Seine, Hand in Hand,','hört uns die ganze Stadt still zu.','Ein Croissant am Morgen, Wein bei Nacht,','dein Lachen hoch auf Montmartre,','und wenn der Eiffelturm dann funkelt,','funkelt er neben dir nur halb so zart.'],ps:'Pack deine Koffer: <b>Am 11. März fahren wir nach Paris.</b>'},
+london:{title:'Für unser London',lines:['In London darf es ruhig regnen,','mit dir wird jeder Tag zu Licht.','Ein roter Bus, ein Tee um vier,','Big Ben schlägt laut, ich hör ihn nicht.','Ich hör nur dich und wie du lachst,','wenn über der Themse die Nacht erwacht.','Die Stadt ist groß, der Fluss ist weit,','doch mein Zuhause bist du. Für alle Zeit.'],ps:'Pack deine Koffer: <b>Am 11. März fliegen wir nach London.</b>'},
+rom:{title:'Für unser Rom',lines:['Man sagt, alle Wege führen nach Rom,','doch meiner führte immer schon zu dir.','Ein Gelato in der Abendsonne,','eine Münze im Trevi, ein Wunsch von mir:','Dass wir in fünfzig Jahren noch','so durch Trastevere schlendern wie heut,','und dass die Ewige Stadt nur ahnt,','wie ewig ich mich auf uns freu.'],ps:'Pack deine Koffer: <b>Am 10. März fliegen wir nach Rom.</b>'}
+};
+const ico=s=>{const m={Morgens:'<path d="M3 17h18M6.5 17a5.5 5.5 0 0 1 11 0M12 5v3M4.9 9.9l2.1 2.1M19.1 9.9 17 12" />',Mittags:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',Abends:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};m.Nachmittags=m.Mittags;m.Nachts=m.Abends;return `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff7a6b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${m[s]||m.Mittags}</svg>`};
+const pic=n=>'img/'+n+'.webp';
+const city=k=>{const c=C[k];const nx=order[c.n]||'wahl';const nxName=nx==='wahl'?'Zur Abstimmung':'Weiter nach '+C[nx].name;
+return `<section class="view" id="v-${k}" data-v="${k}">
+<header class="hero"><img src="${pic(c.hero+'-m')}" srcset="${pic(c.hero+'-m')} 1600w, ${pic(c.hero)} 3840w" sizes="100vw" alt="${c.name}" style="object-position:${c.hp}">
+<div class="ht"><p class="opt">Ziel ${c.n} von 3</p><h2>${c.name}</h2><p class="tag">${c.tag}</p>
+<div class="chips">${c.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div><p class="scrollhint">Nach unten scrollen</p></div></header>
+<div class="band"><div class="wrap">
+<div class="sec-h"><h3>So kommen wir hin</h3><p>Ab München, so geplant, dass wir möglichst viel Zeit in ${c.name} haben.</p></div>
+<div class="legs">${c.legs.map(l=>`<div class="leg"><p class="lab">${l.lab}</p><p class="day">${l.day}</p>
+<div class="route"><b>${l.a}<small>${l.al}</small></b><div class="path"><span>${l.mid}</span></div><b class="r">${l.b}<small>${l.bl}</small></b></div><p class="midm">${l.mid}</p><p class="how">${l.how}</p></div>`).join('')}</div>
+<p class="note">${c.note}</p></div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><h3>Unser Zuhause</h3><p>So zentral wie möglich, damit wir überall zu Fuß hinkommen.</p></div>
+<div class="home"><img src="${pic(c.home.img)}" alt="" loading="lazy"><div class="hb"><p class="where">${c.home.where}</p><h4>${c.home.name}</h4><p style="color:var(--soft)">${c.home.txt}</p><ul>${c.home.pts.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><h3>Was wir erleben</h3><div class="reelnav"><button type="button" data-r="-1" aria-label="Zurück">←</button><button type="button" data-r="1" aria-label="Weiter">→</button></div></div>
+<div class="reel" tabindex="0" aria-label="Highlights in ${c.name}">${c.hl.map((h,i)=>`<article class="card"><img src="${pic(h.img)}" alt="" loading="lazy"><div class="ct"><span class="n">${i+1}</span><h5>${h.t}</h5><p>${h.d}</p></div></article>`).join('')}</div>
+<p class="food">${c.food}</p></div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="sec-h"><h3>Unsere Tage</h3><div class="reelnav"><button type="button" data-r="-1" aria-label="Zurück">←</button><button type="button" data-r="1" aria-label="Weiter">→</button></div></div>
+<div class="reel plan" tabindex="0" aria-label="Tagesplan für ${c.name}">${c.plan.map((d,i)=>`<article class="pday"><header><b>${d[0]}</b><span><strong>Tag ${i+1}</strong>${d[1]}</span></header>${d[2].map(x=>`<div class="slot">${ico(x[0])}<div><em>${x[0]}</em><p>${x[1]}</p></div></div>`).join('')}</article>`).join('')}</div>
+<p class="note" style="margin-top:6px">Ein Vorschlag, kein Muss. Was dir nicht gefällt, tauschen wir einfach.</p></div></div>
+<div class="band" style="padding-top:0"><div class="wrap">
+<div class="time"><div class="big">${c.hours}<small>Stunden nur wir zwei in ${c.name}, vom Ankommen bis zum Abschied.</small></div>
+<div><div class="days">${c.days.map(d=>{const w=(d[2]-d[1])/24*100;return `<div class="dayrow"><span class="d">${d[0]}</span><div class="bar"><i style="left:${d[1]/24*100}%;width:${w}%"></i>${(()=>{const st=d[1]/24*100;let cs='',sty='';if(w>=30){sty=`left:${st}%`}else if(st>0){cs='out';sty=`right:${100-st}%;justify-content:flex-end`}else{cs='out';sty=`left:${w}%`}return `<em class="${cs}" style="${sty}">${d[3]}</em>`})()}</div></div>`}).join('')}</div>
+<div class="axis"><span>0 Uhr</span><span>12 Uhr</span><span>24 Uhr</span></div></div></div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap next"><p>${c.next}</p><a class="btn" href="#${nx}">${nxName} <span aria-hidden="true">→</span></a></div></div>
+</section>`};
+document.getElementById('cities').innerHTML=order.map(city).join('');
+
+const views=[...document.querySelectorAll('.view')];
+const navs=[...document.querySelectorAll('nav.prog a')];
+const steps=['paris','london','rom','wahl'];
+let choice=null;
+try{choice=localStorage.getItem('reise-wahl')}catch(e){}
+function show(v){
+  if(v.startsWith('brief')){const k=v.split('-')[1];if(!P[k]){v='wahl'}else{letter(k)}v=P[k]?'brief':v}
+  if(!views.some(x=>x.dataset.v===v))v='start';
+  views.forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+  document.body.classList.toggle('intro',v==='start');
+  const i=steps.indexOf(v==='brief'?'wahl':v);
+  navs.forEach((a,j)=>{a.classList.toggle('cur',j===i);a.classList.toggle('done',i>-1&&j<i)});
+  window.scrollTo(0,0);
+}
+function letter(k){
+  const p=P[k];
+  document.getElementById('briefbg').style.backgroundImage=`url(${pic(C[k].hero+'-m')})`;
+  document.getElementById('ptitle').textContent=p.title;
+  document.getElementById('poem').innerHTML=p.lines.map((l,i)=>`<span style="transition-delay:${.4+i*.55}s">${l}</span>`).join('');
+  const t=.4+p.lines.length*.55+.3;
+  document.getElementById('sig').style.transitionDelay=t+'s';
+  const ps=document.getElementById('ps');ps.innerHTML=p.ps+'<br>Hier unten ist dein Ticket. Mach einen Screenshot und schick ihn mir.';ps.style.transitionDelay=(t+.8)+'s';
+  const pa=document.getElementById('paper');pa.classList.remove('go');setTimeout(()=>pa.classList.add('go'),80);
+  const tk=C[k].tk,$=id=>document.getElementById(id);
+  $('tto').innerHTML=tk.code+'<small>'+tk.dest+'</small>';
+  $('tdate').textContent=tk.date;$('tvial').textContent=tk.vial;$('tvia').textContent=tk.via;
+  $('tk').textContent=(tk.vial==='Zug'?'Fahrkarte':'Bordkarte')+' · für uns zwei';
+  const days=Math.ceil((new Date(tk.dep)-Date.now())/864e5);
+  if(days>1){$('tcd').textContent=days;$('tcdl').innerHTML='Tage<br>noch'}
+  else if(days===1){$('tcd').textContent='1';$('tcdl').innerHTML='Tag<br>noch'}
+  else{$('tcd').textContent='♥';$('tcdl').innerHTML='Es geht<br>los'}
+  const msg=`Ich hab gewählt: ${tk.dest}! ♥ Am ${tk.date.replace(/^\w+ /,'')} ${tk.verb} wir los.`;
+  const sh=$('share');sh.href='https://wa.me/?text='+encodeURIComponent(msg);sh.dataset.msg=msg;
+  const ti=$('ticket'),te=$('tell');[ti,te].forEach(x=>x.classList.remove('go'));
+  ti.style.transitionDelay=(t+1.6)+'s';te.style.transitionDelay=(t+2.2)+'s';
+  setTimeout(()=>[ti,te].forEach(x=>x.classList.add('go')),80);
+}
+let noShare=false;
+document.getElementById('share').addEventListener('click',e=>{
+  const a=e.currentTarget;
+  if(noShare||!navigator.share)return;
+  e.preventDefault();
+  navigator.share({text:a.dataset.msg}).catch(err=>{if(err&&err.name!=='AbortError'){noShare=true;a.firstChild.textContent='Per WhatsApp schicken '}});
+});
+function hearts(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const box=document.getElementById('hearts');box.innerHTML='';
+  const cols=['#ff7a6b','#f3c9c4','#ffb199','#c2263a','#fbefe9'];
+  for(let i=0;i<34;i++){const h=document.createElement('i');h.textContent='♥';
+    h.style.cssText=`left:${Math.random()*100}%;font-size:${14+Math.random()*30}px;color:${cols[i%cols.length]};--x:${(Math.random()-.5)*160}px;--r:${(Math.random()-.5)*80}deg;--d:${2.4+Math.random()*2}s;animation-delay:${Math.random()*.9}s`;
+    box.appendChild(h)}
+  setTimeout(()=>box.innerHTML='',5200);
+}
+const route=()=>show((location.hash||'#start').slice(1));
+window.addEventListener('hashchange',route);
+const nav=document.querySelector('nav.prog');
+const solid=()=>{const v=(document.querySelector('.view.on')||{}).dataset?.v;nav.classList.toggle('solid',v==='wahl'||v==='brief'||window.scrollY>window.innerHeight*.6)};
+window.addEventListener('scroll',solid,{passive:true});window.addEventListener('hashchange',solid);solid();
+route();
+
+document.addEventListener('click',e=>{
+  const r=e.target.closest('[data-r]');
+  if(r){const reel=r.closest('.wrap').querySelector('.reel');reel.scrollBy({left:reel.clientWidth*.8*Number(r.dataset.r),behavior:'smooth'})}
+});
+const vote=document.getElementById('vote'),go=document.getElementById('go');
+function pick(k){
+  choice=k;
+  vote.classList.add('picked');
+  vote.querySelectorAll('.vc').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.c===k)));
+  go.disabled=false;go.textContent='Ja, '+C[k].name+' soll es sein';
+}
+vote.addEventListener('click',e=>{const b=e.target.closest('.vc');if(b)pick(b.dataset.c)});
+go.addEventListener('click',()=>{if(!choice)return;try{localStorage.setItem('reise-wahl',choice)}catch(e){}hearts();location.hash='brief-'+choice});
+document.getElementById('again').addEventListener('click',()=>{location.hash='paris'});
+document.addEventListener('keydown',e=>{
+  const reel=document.activeElement&&document.activeElement.classList.contains('reel')?document.activeElement:null;
+  if(reel&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();reel.scrollBy({left:(e.key==='ArrowRight'?1:-1)*reel.clientWidth*.8,behavior:'smooth'})}
+});
+if(choice&&C[choice])pick(choice);
+}
+</script>
+</body>
+</html>
